@@ -160,7 +160,7 @@ html {
 }
 
 .content-wrapper {
-    background: #151319 url(//game.gtimg.cn/images/lol/tft/content-site/bg-top-s17.png) no-repeat center top;
+    background: #151319 url(//game.gtimg.cn/images/lol/tft/themewebsite/bg-top-s19.png) no-repeat center top;
     background-size: 100%;
 }
 
@@ -215,7 +215,6 @@ html {
     line-height: 1.3rem;
     letter-spacing: .02rem;
     width: 30%;
-    overflow: hidden;
 }
 
 .lineup-item .lineup-info .lineup-hex {
@@ -262,10 +261,10 @@ img {
 
 .lineup-item .lineup-info .lineup-champions {
     position: relative;
-    width: 60%;
+    width: 70%;
     height: 100%;
     display: flex;
-    padding-right: 4.6%;
+    padding-right: 1%;
 }
 
 .lineup-item .lineup-info .lineup-champions .swiper-container {
@@ -408,12 +407,9 @@ img {
 }
 
 .icon-champion-star {
-    background-position: -3.21rem -1.07rem;
-    width: .29rem;
-    height: .28rem;
-    background-image: url(//game.gtimg.cn/images/lol/tft/content-site/sprite-img.png?2025_3_27_15_27_57);
-    background-size: 3.7rem 3.38rem;
-    background-repeat: no-repeat
+    background: url(https://game.gtimg.cn/images/lol/tft/themewebsite/sprite-icons/icon-champion-star.png) no-repeat center/25px 24px;
+    width: 29px;
+    height: 28px
 }
 
 .component-champion .champion-stars.star-3 > i:nth-of-type(1) {
@@ -508,9 +504,6 @@ a {
     z-index: 2;
 }
 
-.page-champion .champion-list {
-    width: 1500px;
-}
 
 .page-champion .champion-item-big {
     display: inline-block;
@@ -670,7 +663,7 @@ i {
     font-weight: 700;
     line-height: .56rem;
     text-align: center;
-    margin: 0 0.5rem 0 0;
+    margin: 0 0.1rem 0 0.1rem;
 }
 
 .lineup-item .lineup-info {
