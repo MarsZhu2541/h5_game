@@ -100,7 +100,7 @@ export default {
   },
   data() {
     return {
-      cacheTime: 0,
+      cacheTime: 0, // 1 hour
       viteBase: import.meta.env.BASE_URL,
       pageTitle: "阵容推荐",
       lineupList: [],
@@ -176,7 +176,7 @@ export default {
         const lineup = lineup_list[idx]
         const lineUpDetail = JSON.parse(lineup['detail'].replace(/\n/g, "\\n").replace(/\r/g, "\\r"))
         lineUpDetail.quality = lineup.quality
-        console.log(lineUpDetail)
+        // console.log(lineUpDetail)
         nextList.push(lineUpDetail)
       }
       this.lineupList = nextList
@@ -217,7 +217,7 @@ export default {
             console.log('错误' + err)
           })
       for (const i in rawData) {
-        jobMap[rawData[i].jobId] = rawData[i]
+        jobMap[rawData[i].characterid] = rawData[i]
       }
       return jobMap
 
@@ -233,7 +233,8 @@ export default {
             console.log('错误' + err)
           })
       for (const i in rawData) {
-        raceMap[rawData[i].raceId] = rawData[i]
+        // console.log(rawData[i])
+        raceMap[rawData[i].characterid] = rawData[i]
       }
       return raceMap
 
@@ -307,24 +308,24 @@ export default {
         chessMap[chess['hero_EN_name']] = chess
 
         const jobIds = chess.jobIds.split(',')
+        // console.log(jobIds)
         const raceIds = chess.raceIds.split(',')
+        const hero = {}
+        hero.picUrl = this.heroImageUrlPrefix + chess.name
+        hero.id = chess.chessId
+        hero.price = chess.price
         for (const ji in jobIds) {
-          const hero = {}
-          hero.picUrl = this.heroImageUrlPrefix + hero.hero_EN_name+".png";
-          hero.id = chess.chessId
-          hero.price = chess.price
-          if (!this.jobIndexForChessMap[jobIds[ji]]) this.jobIndexForChessMap[jobIds[ji]] = []
+          if (!this.jobIndexForChessMap[jobIds[ji]])
+            this.jobIndexForChessMap[jobIds[ji]] = []
           this.jobIndexForChessMap[jobIds[ji]].push(hero)
         }
         for (const ri in raceIds) {
-          const hero = {}
-          hero.picUrl = this.heroImageUrlPrefix + chess.name
-          hero.id = chess.chessId
-          hero.price = chess.price
-          if (!this.jobIndexForChessMap[raceIds[ri]]) this.jobIndexForChessMap[raceIds[ri]] = []
+          if (!this.jobIndexForChessMap[raceIds[ri]])
+            this.jobIndexForChessMap[raceIds[ri]] = []
           this.jobIndexForChessMap[raceIds[ri]].push(hero)
         }
       }
+      // console.log( this.jobIndexForChessMap)
       this.sortedHeroes = Object.values(chessMap).filter(c => c.price > 0).sort((a, b) => a.price - b.price)
       // console.log(chessMap)
       return chessMap
@@ -357,7 +358,7 @@ export default {
             console.log('错误' + err)
           })
       for (const i in rawData) {
-        console.log(rawData[i])
+        // console.log(rawData[i])
         equipMap[rawData[i].englishName] = rawData[i]
       }
       return equipMap
@@ -434,7 +435,7 @@ export default {
             hero_id = position['hero_id']
           }
           const hero = chessMap[hero_id]
-          console.log(hero)
+          // console.log(hero)
           if (!(hero == undefined)) {
 
             position['price'] = hero.price
@@ -650,6 +651,7 @@ export default {
 
     },
     getHeroesByJobId(jobId) {
+      console.log(jobId)
       try {
         return this.jobIndexForChessMap[jobId].sort((a, b) => a.price - b.price)
       } catch (e) {

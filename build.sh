@@ -2,11 +2,11 @@
 set -euo pipefail
 
 # 云顶前端：先本地构建，镜像内只 COPY dist（Dockerfile 不再含 node 构建阶段）
-#(
-#  cd "$(dirname "$0")/yunding"
-#  npm ci
-#  npm run build
-#)
+(
+  cd "$(dirname "$0")/yunding"
+  npm ci
+  npm run build
+)
 
 # 同名容器若已存在，docker run 会直接失败，浏览器仍指向旧容器；先删再跑
 docker rm -f gamecollection 2>/dev/null || true

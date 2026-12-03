@@ -58,11 +58,14 @@ export default {
             return Object.values(map || {})
         },
         jobKey(job) {
-            return (job.jobId != null ? 'j' : 'r') + (job.jobId || job.raceId)
+            return job.characterid;
+
         },
         heroesForJob(job) {
-            const id = job.jobId != null ? job.jobId : job.raceId
-            const list = this.getHeroesByJobId(id)
+          console.log(job)
+            const id = job.characterid
+
+          const list = this.getHeroesByJobId(id)
             return Array.isArray(list) ? list : []
         },
     },
